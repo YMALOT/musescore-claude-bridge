@@ -5,9 +5,10 @@
 Working reference for harmonizing a lead line into section voicings with the
 MuseScore bridge. Concise on purpose: the arranger edits it over time. Conventions
 from standard big band arranging practice; ranges, tone registers and
-low-interval limits live in `config/*.yaml`, not here. Ranges and tone
-registers are based on Evan Rogers, ["Big band arranging:
-instrumentation"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation).
+low-interval limits live in `config/*.yaml`, not here. The techniques of
+sections 2-4 (except planing, constant structures and the Ravel-like colour)
+are based on Evan Rogers' big band arranging series: ["Voicings (Part 1)"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/voicings-part1), ["Voicings (Part 2)"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/voicings-part2), ["Open Voicings"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/open-voicings) and ["Jazz Harmony"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/jazz-harmony); ranges and
+tone registers on its ["Instrumentation"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation) post.
 
 **Ground rules**
 - Voicings are **idiomatic hypotheses**, not "what the arranger wrote". Never

@@ -12,8 +12,10 @@ Référence de travail pour harmoniser une ligne lead en voicings de pupitre
 avec le pont MuseScore. Volontairement concise : l'arrangeur la complète au fil
 du temps. Les conventions viennent de la pratique courante de l'arrangement
 pour big band ; les tessitures, registres et limites des intervalles graves
-sont dans `config/*.yaml`, pas ici. Tessitures et registres viennent d'Evan
-Rogers, [« Big band arranging: instrumentation »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation) (en anglais).
+sont dans `config/*.yaml`, pas ici. Les techniques des sections 2 à 4 (sauf le
+planing, les structures constantes et la couleur ravélienne) s'appuient sur la
+série d'Evan Rogers sur l'arrangement pour big band (en anglais) : [« Voicings (Part 1) »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/voicings-part1), [« Voicings (Part 2) »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/voicings-part2), [« Open Voicings »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/open-voicings) et [« Jazz Harmony »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/jazz-harmony) ;
+tessitures et registres sur son article [« Instrumentation »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation).
 
 **Principes**
 - Les voicings sont des **hypothèses idiomatiques**, pas « ce que l'arrangeur a

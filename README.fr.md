@@ -219,11 +219,16 @@ L'ajout des fins de reprise, repères et sauts depuis le plugin suit
 [ghchen99/mcp-musescore](https://github.com/ghchen99/mcp-musescore),
 licence MIT, Copyright (c) 2025 George Chen.
 
-Les tessitures et registres des instruments (`config/ranges.yaml`), sur
-lesquels s'appuient les [règles d'arrangement](docs/arranging-rules.fr.md) et
-les vérifications des voicings, viennent de l'article du blog d'Evan Rogers
-[« Big band arranging: instrumentation »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation) (en anglais). Le reste des
-règles résume la pratique courante de l'arrangement pour big band.
+Les techniques de voicing des [règles d'arrangement](docs/arranging-rules.fr.md)
+(position serrée, drop 2, drop 3, drop 2 & 4, cinq voix avec lead doublé,
+voicings écartés, clusters, voicings en quartes et « So What »), les approches
+chromatique, diatonique, de dominante et parallèle, la substitution des notes
+de l'accord et les notes à éviter s'appuient sur la série d'Evan Rogers sur
+l'arrangement pour big band (en anglais) : [« Voicings (Part 1) »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/voicings-part1), [« Voicings (Part 2) »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/voicings-part2), [« Open Voicings »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/open-voicings) et [« Jazz Harmony »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/jazz-harmony). Les tessitures et
+registres des instruments (`config/ranges.yaml`) viennent de son article
+[« Instrumentation »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation). Le planing, les structures constantes, la couleur
+ravélienne et la méthode avec les outils du pont ont été ajoutés ici ; le reste
+résume la pratique courante de l'arrangement pour big band.
 
 ## Licence
 

@@ -196,11 +196,15 @@ Adding voltas, markers and jumps from the plugin follows
 [ghchen99/mcp-musescore](https://github.com/ghchen99/mcp-musescore),
 MIT License, Copyright (c) 2025 George Chen.
 
-The instrument ranges and tone registers (`config/ranges.yaml`), which the
-[arranging rules](docs/arranging-rules.md) and the voicing checks rely on, are
-based on Evan Rogers' blog post
-["Big band arranging: instrumentation"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation). The rest of the arranging rules
-summarizes common big band arranging practice.
+The voicing techniques in the [arranging rules](docs/arranging-rules.md) (close, drop 2, drop 3, drop 2 & 4,
+five-part with doubled lead, spreads, clusters, quartal and "So What" voicings),
+the chromatic, diatonic, dominant and parallel approaches, chord-tone
+substitution and avoid notes are based on Evan Rogers' big band arranging
+series: ["Voicings (Part 1)"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/voicings-part1), ["Voicings (Part 2)"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/voicings-part2), ["Open Voicings"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/open-voicings) and ["Jazz Harmony"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/jazz-harmony). The instrument ranges and tone
+registers (`config/ranges.yaml`) come from its ["Instrumentation"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation) post.
+Planing, constant structures, the Ravel-like colour and the workflow with the
+bridge's tools were added here; the rest summarizes common big band arranging
+practice.
 
 ## License
 
