@@ -745,3 +745,21 @@ MCP server restarted (new tools). No plugin change. Keep a copy of
    C07 becomes Cm7(b5). `prepare_conductor` lays out on A4. Undo both.
 4. Run `/setup` again and go back to jazz and A3 (or restore your copy of the file).
 5. Ask for a harmonization: Claude names the target style you gave.
+
+## M39 — Confirm the export style on first use
+
+MCP server restarted. No plugin change. Keep a copy of
+`~/.musescore-bridge/preferences.yaml` if you have one, then delete it.
+
+1. On a **copy** of a chart with its parts open, say "prepare for individual export".
+   Before any change, Claude lists the style under "Individual parts" and
+   "Conductor's score" and asks whether to keep it.
+2. Choose to change: measure numbers every 8 bars, skip "announce mutes", 6 bars per
+   page in the conductor's score. The file now holds them with
+   `export_style_confirmed: true`.
+3. The run goes on: no "To cup" is written, the parts show measure numbers every 8
+   bars from each section start, the conductor's score has about 6 bars per page, and
+   the final check doesn't ask for the mutes.
+4. Undo everything, then run the skill again: one line names the saved style, no
+   question.
+5. Restore your copy of the file (or run `/setup` and choose again).

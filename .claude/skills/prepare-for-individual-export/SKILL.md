@@ -12,8 +12,22 @@ rules here: the tools apply them.
 ## Steps
 
 1. `ping`, `get_preferences()`, then `get_part_layout()`.
-   - Preferences not `set`: say once that the defaults apply (Petaluma, jazz chord
-     symbols, A3) and that `/setup` changes them; go on.
+   - **First run** (`export_style_confirmed` false): show the style in effect,
+     `guidelines.parts` under "Individual parts" and `guidelines.conductor`
+     under "Conductor's score", one bullet each, then ask one question: keep
+     this style, or change it. To change, ask in one round which settings,
+     each with its current value first and marked "(current)", and the
+     descriptions from `choices`: `fonts`, `chord_style`,
+     `measure_numbers_every`, `steps_off` (several may be chosen; none runs
+     them all), `conductor_paper`, `conductor_bars_per_page`,
+     `conductor_chords`. Call `set_preferences(...)` with what changed and
+     `export_style_confirmed=true` in the same call (with nothing changed,
+     just `export_style_confirmed=true`), say where it is stored (`file`),
+     and go on with the new style.
+   - **Later runs**: one line, "Using your saved style (`file`); /setup
+     changes it.", and go on without asking.
+   - **Steps switched off** (`steps_off`): skip those rewrites below; the
+     checker no longer asks for them. Name them once in the report.
    - A `note` saying it was read from a part's tab: ask the user to click the
      main score's tab (rewrites 1 to 10, 15, 18 and 19 change the main score). Stop.
      The other rewrites work from any tab.

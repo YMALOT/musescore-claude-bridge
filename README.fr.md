@@ -60,6 +60,10 @@ vous-même.
   des mesures 49 à 56. »* Les hauteurs sont toujours données en sons réels,
   orthographiées (Bb4, F#3).
 
+D'autres exemples, avec ce qu'il faut dire exactement (comment décrire une
+forme avec reprises, fins et D.S. al Coda, par exemple) :
+**[Exemples de demandes](docs/sample-prompts.fr.md)**.
+
 ## Comment ça marche
 
 ```
@@ -130,13 +134,19 @@ commande sous `mcpServers` (exemple dans la
    **`/setup`**. Claude vérifie la connexion et vous demande vos préférences :
    - **les polices** : manuscrites jazz (Petaluma ou MuseJazz) ou gravées (Leland) ;
    - **les accords chiffrés** : jazz (C-7, C^, C07) ou standard (Cm7, Cmaj7, Cm7(b5)) ;
-   - **le conducteur** : A3 ou A4, et quelles portées affichent les accords ;
+   - **les numéros de mesure** dans les parties : toutes les 2, 4 ou 8 mesures ;
+   - **les étapes à sauter** en préparant les parties (fills, sourdines
+     annoncées sur les silences...) ;
+   - **le conducteur** : A3 ou A4, mesures par page, et quelles portées
+     affichent les accords ;
    - **votre style** (« big band swing », « latin jazz »...), utilisé quand Claude
      écrit des voicings.
 
    Elles sont enregistrées dans `~/.musescore-bridge/preferences.yaml`, hors du
    code : les mises à jour les conservent. Relancez `/setup` quand vous voulez
-   les changer.
+   les changer. Sans `/setup`, la première « préparation de l'export » montre le
+   style qu'elle va appliquer aux parties et au conducteur, et demande s'il faut
+   le changer ; votre réponse est enregistrée de la même façon.
 3. Demandez à Claude de « ping MuseScore » : il répond avec la version de
    MuseScore et le titre de votre partition. Tout est prêt.
 
@@ -185,12 +195,17 @@ MuseJazz et Leland sont fournies avec MuseScore.
 - Seuls MuseScore Studio 4.6 et 4.7 sont pris en charge : le système de plugins
   a changé d'une version à l'autre.
 
-## En savoir plus (en anglais)
+## En savoir plus
+
+- [Exemples de demandes](docs/sample-prompts.fr.md) : quoi demander, et comment.
+- [Règles d'arrangement](docs/arranging-rules.fr.md) : la méthode de voicing suivie
+  par Claude.
+
+En anglais :
 
 - [Référence](docs/reference.md) : tous les outils, l'installation complète, la configuration, le dépannage.
 - [SPECS.md](SPECS.md) : ce que fait chaque outil et chacune de ses règles.
 - [TESTING.md](TESTING.md) : les tests à faire à la main dans MuseScore.
-- [Règles d'arrangement](docs/arranging-rules.md) : la méthode de voicing suivie par Claude.
 
 ## Crédits
 
@@ -203,6 +218,12 @@ automatique (`tests/live/harness.py`) suit l'approche de son
 L'ajout des fins de reprise, repères et sauts depuis le plugin suit
 [ghchen99/mcp-musescore](https://github.com/ghchen99/mcp-musescore),
 licence MIT, Copyright (c) 2025 George Chen.
+
+Les tessitures et registres des instruments (`config/ranges.yaml`), sur
+lesquels s'appuient les [règles d'arrangement](docs/arranging-rules.fr.md) et
+les vérifications des voicings, viennent de l'article du blog d'Evan Rogers
+[« Big band arranging: instrumentation »](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation) (en anglais). Le reste des
+règles résume la pratique courante de l'arrangement pour big band.
 
 ## Licence
 

@@ -116,3 +116,10 @@ async def test_tool(monkeypatch, broken):
     assert out["verified"] is not broken and "undo" in out and out["written"][0]["written_in"] == 2
     again = await server.announce_mutes()
     assert p.writes == 1 and again == {"verified": True, "written": []} and not blocking()
+
+
+def test_switched_off_no_longer_blocks():
+    # D49: a step the user switched off (preferences, steps_off) is not asked for
+    raw = score([NOTES, REST, REST, NOTES], [(3 * BAR, "Cup")], [])
+    off = {**CFG, "steps_off": ["announce_mutes"]}
+    assert not [b for b in L.check(raw, off)["export"]["blocking"] if "announce_mutes" in b]

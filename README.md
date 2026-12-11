@@ -48,6 +48,9 @@ is saved, exported or printed unless you do it yourself.
 - *"Who plays where in the second chorus?"* or *"Read me the bass line in bars
   49–56."* All pitches are given in concert pitch, spelled (Bb4, F#3).
 
+More examples, with what to say exactly (how to describe a form with repeats,
+endings and a D.S. al Coda, for instance): **[Sample prompts](docs/sample-prompts.md)**.
+
 ## How it works
 
 ```
@@ -116,12 +119,18 @@ and restart Claude Desktop.
    preferences:
    - **fonts**: handwritten jazz (Petaluma or MuseJazz) or engraved (Leland);
    - **chord symbols**: jazz (C-7, C^, C07) or standard (Cm7, Cmaj7, Cm7(b5));
-   - **the conductor's score**: A3 or A4, and which staves show chord symbols;
+   - **measure numbers** in the parts: every 2, 4 or 8 bars;
+   - **steps to skip** when preparing parts (fills, mutes announced on rests...);
+   - **the conductor's score**: A3 or A4, bars per page, and which staves show
+     chord symbols;
    - **your style** ("big band swing", "latin jazz"...), used when Claude voices
      a passage.
 
    They are stored in `~/.musescore-bridge/preferences.yaml`, outside the code, so
-   updates keep them. Run `/setup` again at any time to change them.
+   updates keep them. Run `/setup` again at any time to change them. If you
+   skip `/setup`, the first "prepare for individual export" shows the style it
+   will apply to the parts and the conductor's score, and asks whether to
+   change it; your answer is saved the same way.
 3. Ask Claude to "ping MuseScore": it answers with the MuseScore version and your
    score's title. You're ready.
 
@@ -171,7 +180,9 @@ Leland come with MuseScore and need nothing.
 - [Reference](docs/reference.md): every tool, full installation, configuration, debugging.
 - [SPECS.md](SPECS.md): what each tool does and every rule it follows.
 - [TESTING.md](TESTING.md): hand tests in MuseScore.
-- [Arranging rules](docs/arranging-rules.md): the voicing workflow Claude follows.
+- [Sample prompts](docs/sample-prompts.md): what to ask, and how.
+- [Arranging rules](docs/arranging-rules.md): the voicing workflow Claude follows
+  ([in French](docs/arranging-rules.fr.md)).
 
 ## Credits
 
@@ -184,6 +195,12 @@ harness (`tests/live/harness.py`) follows the approach of its
 Adding voltas, markers and jumps from the plugin follows
 [ghchen99/mcp-musescore](https://github.com/ghchen99/mcp-musescore),
 MIT License, Copyright (c) 2025 George Chen.
+
+The instrument ranges and tone registers (`config/ranges.yaml`), which the
+[arranging rules](docs/arranging-rules.md) and the voicing checks rely on, are
+based on Evan Rogers' blog post
+["Big band arranging: instrumentation"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation). The rest of the arranging rules
+summarizes common big band arranging practice.
 
 ## License
 

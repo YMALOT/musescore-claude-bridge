@@ -57,11 +57,11 @@ tests: [TESTING.md](../TESTING.md).
 | `use_fonts()` | puts the score and all its parts in the fonts of `config/layout.yaml` (Petaluma by default, chord symbols included) stacks chord alterations and lowers the bass of slash chords; one undo step, 15 to 20 s on a big band chart |
 | `hide_texts_on_rests(parts=None)` | in the parts, hides system texts ("to Latin") over rests, except at section starts, so that the rests regroup; one undo step |
 | `texts_below_staff(parts=None)` | in the parts, moves style, mute and technique texts below the staff (in the drum kit, system texts only); section titles stay above; one undo step |
-| `number_measures(parts=None)` | in every part, shows measure numbers at section starts, every 4 bars from there and at entries after a rest, and hides the others; one undo step |
+| `number_measures(parts=None)` | in every part, shows measure numbers at section starts, every 4 bars from there (or as set in your preferences) and at entries after a rest, and hides the others; one undo step |
 | `number_section_bars(parts=None, start_measure=None, end_measure=None)` | in the rhythm section parts, numbers repeated bars (repeat signs, slashes) within their section, above the staff and centered on the bar; one undo step |
 | `apply_part_layout(part, breaks="auto", mode="keep")` | writes line and page breaks in one part, one undo step; `"auto"` tries layouts in MuseScore and keeps the best by the rules in SPECS.md |
 | `undo` | one step back in MuseScore (removes a whole `write_passage` or `write_section`) |
-| `get_preferences()` / `set_preferences(...)` | your fonts, chord-symbol style, conductor's paper and chord staves, and target style, stored outside the repo (see "First use") |
+| `get_preferences()` / `set_preferences(...)` | your fonts, chord-symbol style, measure-number interval, export steps to skip, conductor's paper, bars per page and chord staves, and target style, stored outside the repo (see "First use"); `get_preferences` also describes the style in effect, which the export skill shows on its first run |
 | `validate_voicings(proposal)` | checks a voicing sequence without touching the score, voices given by staff index or by instrument: ranges, low-interval limits, crossings, spacing, avoid/foreign notes, minor 9ths, doublings, and each voice as a line (leaps, spelling, contour); with several sections, also isolated unisons between them, voices above the lead and low doubled tensions; reports the technique and degrees per slice |
 
 Also exposed: the resource `musescore-bridge://arranging-rules`
@@ -80,7 +80,11 @@ the connection to MuseScore, then asks for:
   MuseScore's default);
 - the chord symbols: jazz (C-7, C^, C07, Co7), standard (Cm7, Cmaj7, Cm7(b5),
   Cdim7) or as you type them;
-- the conductor's score: its paper (A3 or A4) and which staves show chord symbols;
+- measure numbers in the parts: every 2, 4 or 8 bars;
+- export steps to skip (fills, chord-symbol placement, mutes announced on rests,
+  texts below the staff, section bar numbers, piano on one staff);
+- the conductor's score: its paper (A3 or A4), bars per page (4 to 12) and which
+  staves show chord symbols;
 - your target music style ("big band swing", "latin jazz"...), given to Claude
   with the arranging rules.
 
@@ -89,6 +93,11 @@ They are stored in `~/.musescore-bridge/preferences.yaml` (Windows:
 updating the tool keeps them. Everything else comes from `config/`. Run `/setup`
 again to change them, or edit the file. The open score only changes when the
 export skill (or `use_fonts`, `unify_notation`...) runs.
+
+Without `/setup`, the first "prepare for individual export" lists the style it
+will apply, for the parts and for the conductor's score, and asks whether to
+keep it or change some settings. The answer is saved in the same file
+(`export_style_confirmed: true`), and later runs only say which file they use.
 
 ## Preparing the parts for export
 
@@ -325,3 +334,9 @@ MIT License, Copyright (c) 2026 Thomas Skovlund Hansen.
 Adding voltas, markers and jumps from the plugin follows
 [ghchen99/mcp-musescore](https://github.com/ghchen99/mcp-musescore),
 MIT License, Copyright (c) 2025 George Chen.
+
+The instrument ranges and tone registers (`config/ranges.yaml`), which the
+[arranging rules](arranging-rules.md) and the voicing checks rely on, are
+based on Evan Rogers' blog post
+["Big band arranging: instrumentation"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation). The rest of the arranging rules
+summarizes common big band arranging practice.

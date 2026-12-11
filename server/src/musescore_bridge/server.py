@@ -105,20 +105,32 @@ async def get_preferences() -> dict[str, Any]:
 
     `set` is false when the setup skill was never run: the defaults of
     config/layout.yaml apply. Run the setup skill (/setup) to choose.
+    `export_style_confirmed` is false until the user has seen `guidelines`
+    (the style of the parts and of the conductor's score, in words) and kept
+    or changed it: the export skill shows them on its first run. `steps_off`:
+    export steps the user switched off: the skill skips them and
+    get_part_layout no longer asks for them.
     """
     prefs = preferences.load()
     cfg = layout.load_config()
     return {"set": bool(prefs), "file": str(preferences.path()), "preferences": prefs,
             "problems": preferences.check(prefs),
+            "export_style_confirmed": prefs.get("export_style_confirmed") is True,
+            "steps_off": list(prefs.get("steps_off") or []),
+            "guidelines": preferences.guidelines(cfg, prefs),
             "in_effect": {"fonts": {k: cfg["fonts"].get(k) for k in ("music", "music_text", "text", "chords")},
                           "chords": {k: cfg["chords"].get(k) for k in ("minor", "major", "half_diminished", "diminished")},
-                          "conductor": {"paper": cfg["conductor"]["paper"], "chords_on": cfg["conductor"]["chords_on"]}},
+                          "conductor": {"paper": cfg["conductor"]["paper"], "chords_on": cfg["conductor"]["chords_on"],
+                                        "bars_per_page": cfg["conductor"]["bars_per_page"]},
+                          "measure_numbers_every": cfg["measure_numbers_every"]},
             "choices": preferences.choices()}
 
 
 @mcp.tool()
 async def set_preferences(fonts: str | None = None, chord_style: str | None = None,
                           conductor_paper: str | None = None, conductor_chords: str | None = None,
+                          conductor_bars_per_page: int | None = None, measure_numbers_every: int | None = None,
+                          steps_off: list[str] | None = None, export_style_confirmed: bool | None = None,
                           style: str | None = None, clear: list[str] | None = None) -> dict[str, Any]:
     """Store the user's preferences, outside the repository, for every score
     from now on. Only the arguments given change. No MuseScore needed, and the
@@ -130,12 +142,23 @@ async def set_preferences(fonts: str | None = None, chord_style: str | None = No
         conductor_paper: "A3" or "A4", the usual paper of the conductor's score.
         conductor_chords: which staves show chord symbols in the conductor's
             score: "piano_and_lead_sax", "piano" or "piano_and_guitar".
+        conductor_bars_per_page: about how many bars on each page of the
+            conductor's score, 4 to 12 (default 8).
+        measure_numbers_every: measure numbers in the parts every 2, 4 or 8
+            bars (and at section starts and entries).
+        steps_off: export steps to skip, the whole list (get_preferences:
+            choices.steps_off); [] runs them all.
+        export_style_confirmed: true once the user has seen the export style
+            (get_preferences: guidelines) and kept or changed it.
         style: the target music style in a few words ("big band swing",
             "latin jazz"), given to Claude with the arranging rules.
         clear: names of settings to remove (back to the defaults).
     """
     changes = {k: v for k, v in (("fonts", fonts), ("chord_style", chord_style), ("conductor_paper", conductor_paper),
-                                 ("conductor_chords", conductor_chords), ("style", style)) if v is not None}
+                                 ("conductor_chords", conductor_chords), ("style", style),
+                                 ("conductor_bars_per_page", conductor_bars_per_page),
+                                 ("measure_numbers_every", measure_numbers_every), ("steps_off", steps_off),
+                                 ("export_style_confirmed", export_style_confirmed)) if v is not None}
     changes.update({k: None for k in clear or []})
     if not changes:
         raise ToolError("[nothing_to_set] give at least one setting, or `clear`")
@@ -1679,7 +1702,7 @@ async def texts_below_staff(parts: list[str] | None = None) -> dict[str, Any]:
 @mcp.tool()
 async def number_measures(parts: list[str] | None = None) -> dict[str, Any]:
     """Show measure numbers in the parts where a player looks for them, as ONE
-    undo step: at section starts, every 4 bars from there (config/layout.yaml)
+    undo step: at section starts, every 4 bars from there (config/layout.yaml, or the user's preferences)
     and at each entry after a rest. The others are hidden.
 
     Uses MuseScore's own measure numbers, winds and rhythm section alike. The

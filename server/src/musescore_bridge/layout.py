@@ -1532,7 +1532,14 @@ def dragged_texts(main: dict) -> list[dict]:
             for t in sorted(main["texts"], key=lambda t: (t["tick"], t["staff"])) if t.get("min_distance", 0) < 0]
 
 
+# What a step switched off in the preferences (steps_off, D49) no longer
+# blocks the export: the part findings it would fix.
+OFF_RULES = {"place_chord_symbols": {"chords_on_notes"}, "texts_below_staff": {"texts_below"},
+             "number_section_bars": {"bar_numbers"}, "piano_staves": {"piano_staves"}}
+
+
 def check(raw: dict, cfg: dict) -> dict[str, Any]:
+    off = set(cfg.get("steps_off") or [])
     sections = score_sections(raw)
     bars = make_bars(reference(raw)) if reference(raw) else []
     out: dict[str, Any] = {
@@ -1541,6 +1548,9 @@ def check(raw: dict, cfg: dict) -> dict[str, Any]:
         "rests_in_bars": rest_spelling(raw),
         "parts": [check_part(p, sections, cfg) for p in raw["parts"]],
     }
+    skip = set().union(*(OFF_RULES.get(k, set()) for k in off))
+    for p in out["parts"]:
+        p["findings"] = [f for f in p["findings"] if f["rule"] not in skip]
     blocking = [f"chord symbols: {f['message']}" for f in out["chord_symbols"]]
     named = [bar_at(bars, t).number for t in named_marks(reference(raw))] if bars else []
     if named:
@@ -1555,7 +1565,7 @@ def check(raw: dict, cfg: dict) -> dict[str, Any]:
     if raw["main"]:
         from musescore_bridge import fills, mutes, piano  # they use this module
 
-        blocking += fills_blocking(raw, cfg)
+        blocking += fills_blocking(raw, cfg) if "write_fills" not in off else []
         on_staff = raw.get("main_texts_on_staff") or []
         if on_staff:
             main_bars = make_bars(raw["main"])
@@ -1566,10 +1576,12 @@ def check(raw: dict, cfg: dict) -> dict[str, Any]:
         if dragged:
             blocking.append("conductor's score, bars " + ", ".join(sorted({str(d["measure"]) for d in dragged}, key=int))
                             + ": texts dragged by hand that may sit on the staff (prepare_conductor fixes this)")
-        blocking += [f"{f['name']}, bar {f['measure']}: \"{f['mute']}\" is not announced on the rests before it "
-                     "(announce_mutes fixes this)" for f in mutes.plan(raw, cfg)["report"]]
-        blocking += [f"{f['name']}, bars {f['measures']}: the same slashes in both staves (piano_staves fixes this)"
-                     for f in piano.plan(raw, cfg)["report"]]
+        if "announce_mutes" not in off:
+            blocking += [f"{f['name']}, bar {f['measure']}: \"{f['mute']}\" is not announced on the rests before it "
+                         "(announce_mutes fixes this)" for f in mutes.plan(raw, cfg)["report"]]
+        if "piano_staves" not in off:
+            blocking += [f"{f['name']}, bars {f['measures']}: the same slashes in both staves (piano_staves fixes this)"
+                         for f in piano.plan(raw, cfg)["report"]]
     blocking += [f"{n['part']}: the instrument name should be {n['now']} (unify_notation fixes this)"
                  for n in notation.name_changes(raw["parts"], cfg)]
     for c in notation_changes(raw["main"], notation.plan(raw["main"], cfg)) if raw["main"] else []:

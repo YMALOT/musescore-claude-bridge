@@ -350,12 +350,19 @@ Planned (M11–M27, D20; each verified against the 4.6.5 and
     step, read back.
 54. **`get_preferences()`** (M38, D48) — the user's preferences, the file they are stored
     in, what is in effect and every choice. No MuseScore needed.
-55. **`set_preferences(fonts, chord_style, conductor_paper, conductor_chords, style, clear)`**
+55. **`set_preferences(fonts, chord_style, conductor_paper, conductor_chords,
+    conductor_bars_per_page, measure_numbers_every, steps_off, style, export_style_confirmed, clear)`**
     (M38, D48) — stores preferences outside the repository
     (`~/.musescore-bridge/preferences.yaml`), laid over `config/layout.yaml` at every
     call: fonts (petaluma, musejazz, leland), chord-symbol style (jazz, standard,
     as_typed), the conductor's paper and the staves with chord symbols there, and a
     target music style added to the arranging rules. The score doesn't change.
+    Added by M39 (D49): the conductor's bars per page (4-12), measure numbers in the
+    parts every 2, 4 or 8 bars, `steps_off` (export steps the user skips: write_fills,
+    place_chord_symbols, announce_mutes, texts_below_staff, number_section_bars,
+    piano_staves; `get_part_layout` then no longer blocks on what they would fix), and
+    `export_style_confirmed`. `get_preferences` also returns `guidelines`: the style of
+    the parts and of the conductor's score in plain words.
 
 Tools that only change parts (22, 33, 35, 36, 37, 47) and `get_part_layout` work
 whichever tab is in front. Tools that change the main score (32, 34, 38, 39, 40, 41, 42, 43, 46, 49, 50, 51, 52, 53) need its
@@ -584,7 +591,8 @@ they change how much room the bars take:
   layout. The tools fix a text dragged there (`texts_below_staff` in the parts,
   `prepare_conductor` in the conductor's score); any other one is moved by hand (D47).
 - **Measure numbers (every part):** shown at section starts, every 4 bars
-  from there (configurable), and at each entry after a rest; nowhere else.
+  from there (configurable; the user's `measure_numbers_every` preference: 2, 4
+  or 8), and at each entry after a rest; nowhere else.
   Bars inside a multi-measure rest have none. Missing → warning, others
   shown → info; `number_measures` fixes both.
 - **Bar numbers within the section (rhythm section parts):** these parts
@@ -784,6 +792,12 @@ Added 2026-12-10 (D35):
 - **M38 — Setup and personal preferences (built 2026-12-11, see D48, to confirm):**
   `get_preferences`, `set_preferences` (tools 54, 55), the `setup` skill, and the export
   skill pointing to it when nothing is set. No plugin change.
+- **M39 — Confirm the export style on first use (built 2026-12-11, see D49, to confirm):**
+  the first run of the export skill shows the style in effect for the parts and the
+  conductor's score (`get_preferences` → `guidelines`), asks to keep or change it, and
+  records the answer (`export_style_confirmed`, and any changed setting) in the
+  preferences file; later runs use it without asking. New settings: conductor's bars per
+  page, measure-number interval, steps to skip. No plugin change.
 
 ## Testing
 

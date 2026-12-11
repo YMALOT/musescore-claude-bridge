@@ -1,9 +1,13 @@
 # Arranging rules (read before harmonizing)
 
+*English · [Français](arranging-rules.fr.md)*
+
 Working reference for harmonizing a lead line into section voicings with the
 MuseScore bridge. Concise on purpose: the arranger edits it over time. Conventions
 from standard big band arranging practice; ranges, tone registers and
-low-interval limits live in `config/*.yaml`, not here.
+low-interval limits live in `config/*.yaml`, not here. Ranges and tone
+registers are based on Evan Rogers, ["Big band arranging:
+instrumentation"](https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation).
 
 **Ground rules**
 - Voicings are **idiomatic hypotheses**, not "what the arranger wrote". Never
