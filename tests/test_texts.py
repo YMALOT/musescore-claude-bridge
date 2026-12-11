@@ -1,4 +1,4 @@
-"""write_text planning and text reading (M15, DECISIONS.md D29). No MuseScore needed."""
+"""write_text planning and text reading (M15, D29). No MuseScore needed."""
 
 import pytest
 

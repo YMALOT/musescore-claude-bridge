@@ -30,7 +30,7 @@ Open score
 
 ## Hard constraints
 
-- **Target MuseScore Studio 4.6.x and 4.7.x** (DECISIONS.md, D18). The
+- **Target MuseScore Studio 4.6.x and 4.7.x** (D18). The
   WebSocket plugin API is present in both GUIs (it is absent in 4.7's
   `--extension` context). On startup the plugin must check for
   `api.websocketserver` and show a clear error message if it is missing,
@@ -52,8 +52,7 @@ Before writing code, study these and decide whether to fork or start fresh:
 - `ivanlyf0712/mcp-musescore-extended` (fork with fixes, documents 4.7 breakage
   and the tie crash)
 
-Check their licenses before reusing code. Write down the decision and the
-reason in `DECISIONS.md`. Verify every Plugin API call against the official
+Check their licenses before reusing code. Verify every Plugin API call against the official
 docs and these repos rather than from memory — the API differs between 3.x and
 4.x and has undocumented quirks.
 
@@ -144,7 +143,7 @@ Support both layouts:
 - **one staff per instrument** (normal big band score), and
 - **several voices in one staff** (sketch/piano-style reduction).
 
-Planned (M11–M27, DECISIONS.md D20; each verified against the 4.6.5 and
+Planned (M11–M27, D20; each verified against the 4.6.5 and
 4.7.7 sources before coding, and given its own decision entry when built):
 
 14. **`write_section(start_measure, end_measure, parts, mode)`** (M11) —
@@ -717,7 +716,7 @@ hand in MuseScore, and wait for my confirmation.
   final barline at the end, writes rehearsal marks (given names or A, B,
   C...), one undo step, read back. Repeats and voltas stay manual.
 
-Roadmap requested 2026-12-06 (DECISIONS.md D20, D21). Same rule: stop
+Roadmap requested 2026-12-06 (D20, D21). Same rule: stop
 after each, manual checks in `TESTING.md`, wait for confirmation.
 
 - **M11 — Write a section at once (done 2026-12-06, live on 4.7.7):**
@@ -757,7 +756,7 @@ after each, manual checks in `TESTING.md`, wait for confirmation.
 - **M28 — Ensemble hits analysis** for the drum part (tool 30, D22).
 - **M29 — Write the drum/percussion part** (tool 31, D22).
 
-Added 2026-12-10 (DECISIONS.md D35):
+Added 2026-12-10 (D35):
 
 - **M30 — Proofread the score (built 2026-12-10, see D39, to confirm)**
   (tools 44 and 48).
@@ -807,5 +806,4 @@ docs/arranging-rules.md
 tests/
 README.md              # install + usage
 TESTING.md
-DECISIONS.md
 ```

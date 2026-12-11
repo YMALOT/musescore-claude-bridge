@@ -1,4 +1,4 @@
-"""Live M19 check: section bar numbers and part breaks (DECISIONS.md D21).
+"""Live M19 check: section bar numbers and part breaks (D21).
 
 Needs MuseScore with the bridge running, tests/fixtures/m19_parts.mscz open
 with its parts created, and the main score's tab in front. Checks:

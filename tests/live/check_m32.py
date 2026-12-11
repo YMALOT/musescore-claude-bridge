@@ -1,4 +1,4 @@
-"""Live M32 check: falls, doits, plops, scoops on MuseScore 4.7 (DECISIONS.md D36).
+"""Live M32 check: falls, doits, plops, scoops on MuseScore 4.7 (D36).
 
 Needs plugin 0.26.0 and a fresh tests/fixtures/m5_e2e.musicxml, with or
 without parts. Writes trumpets 2-4, then undoes (--keep leaves the section).

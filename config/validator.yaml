@@ -1,4 +1,4 @@
-# Validator settings (DECISIONS.md D11). Editable.
+# Validator settings (D11). Editable.
 
 # Horizontal (each voice as a line)
 inner_leap_semitones: 7     # inner-voice leap above this -> warning (7 = perfect 5th)
@@ -11,7 +11,7 @@ short_note: "1/8"
 # outside a declared spread -> warning
 max_upper_spacing_semitones: 12
 
-# Several sections together (DECISIONS.md D34)
+# Several sections together (D34)
 # A unison between two sections is reported only when isolated. It is taken
 # as a doubling on purpose when more than this share of a section's notes is
 # also played by the rest of the band, in the slice or over the passage...

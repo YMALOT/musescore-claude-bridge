@@ -480,9 +480,9 @@ async def write_section(
 
 
 def _by_hand_reason(failed: str | None) -> str:
-    why = (f"MuseScore did not accept the falls, doits, plops or scoops ({failed}; DECISIONS.md D36)" if failed else
+    why = (f"MuseScore did not accept the falls, doits, plops or scoops ({failed}; D36)" if failed else
            "falls, doits, plops and scoops can only be written on MuseScore 4.7, or on 4.6 in a score without "
-           "parts; elsewhere MuseScore crashes (DECISIONS.md D27)")
+           "parts; elsewhere MuseScore crashes (D27)")
     return why + ". The notes were written without them: add these from the palette"
 
 

@@ -1,4 +1,4 @@
-"""Live M18 check: part layout and chord symbols over rests (DECISIONS.md D21).
+"""Live M18 check: part layout and chord symbols over rests (D21).
 
 Needs MuseScore with the bridge running, tests/fixtures/m18_parts.mscz open
 with its parts created, and the main score's tab in front. Checks:

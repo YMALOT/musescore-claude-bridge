@@ -1,4 +1,4 @@
-"""Proofreading (M30, DECISIONS.md D39): likely mistakes in the written winds.
+"""Proofreading (M30, D39): likely mistakes in the written winds.
 
 Pure Python on the plugin's replies: getScoreInfo, the main score's content
 (getPartLayout) and readPassage for each wind staff. Only reports. Everything

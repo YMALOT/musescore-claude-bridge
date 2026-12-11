@@ -1,4 +1,4 @@
-"""Make BandstandText.otf from Steinberg's PetalumaText.otf (DECISIONS.md D21).
+"""Make BandstandText.otf from Steinberg's PetalumaText.otf (D21).
 
 MuseScore draws the circles of chord symbols (diminished, half-diminished) at
 half size in its standard chord style (chords_std.xml, "sc:0.5"): here they are

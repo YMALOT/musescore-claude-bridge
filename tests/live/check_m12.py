@@ -1,4 +1,4 @@
-"""Live M12 check: tuplets in write_passage / write_section (DECISIONS.md D25).
+"""Live M12 check: tuplets in write_passage / write_section (D25).
 
 Needs MuseScore 4.6/4.7 with the bridge (plugin 0.10.0) running and
 tests/fixtures/m5_e2e.musicxml open as the active score (lead trumpet on

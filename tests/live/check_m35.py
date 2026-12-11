@@ -1,4 +1,4 @@
-"""Live M35 check: written keys of transposing instruments (DECISIONS.md D42).
+"""Live M35 check: written keys of transposing instruments (D42).
 
 Needs MuseScore with the bridge running, tests/fixtures/m35_keys.mscx open with
 its parts created, and the main score's tab in front:

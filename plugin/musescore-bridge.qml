@@ -1,14 +1,14 @@
 // MuseScore Bridge: WebSocket server that lets the Python MCP server
 // (server/) read and write the open score.
 //
-// Target: MuseScore Studio 4.6.x and 4.7.x (DECISIONS.md, D18). Uses the
+// Target: MuseScore Studio 4.6.x and 4.7.x (D18). Uses the
 // built-in plugin API `api.websocketserver` (MuseScore >= 4.4.2). Verified
 // against the 4.6.5 and 4.7.7 sources (identical in both),
 // src/framework/network/api/websocketserverapi.{h,cpp}:
 //   listen(port, onNewConnected(id)), onMessage(id, fn(text)), send(id, text).
 // Comments below cite the 4.6.5 source; every call, property and enum this
 // file uses was checked again against 4.7.7 (D18). Only undo changed.
-// Known limits of that API (see DECISIONS.md, D3):
+// Known limits of that API (see D3):
 //   - listen() binds QHostAddress::Any (all interfaces), not 127.0.0.1;
 //   - listen() does not report failure (e.g. port already in use);
 //   - there is no way to stop the server except closing this plugin.
@@ -772,7 +772,7 @@ MuseScore {
         }
     }
 
-    // ── Tuplets (M12, DECISIONS.md D25) ─────────────────────────────
+    // ── Tuplets (M12, D25) ─────────────────────────────
     // Verified in the 4.6.5 and 4.7.7 sources (same code, types renamed):
     //   - Cursor.addTuplet(ratio, span) (api cursor.cpp): refuses (LOGW
     //     only, no error) a tuplet crossing the barline or whose base value
@@ -887,7 +887,7 @@ MuseScore {
         return ties;
     }
 
-    // ── Articulations and fermatas (M7, DECISIONS.md D15) ────────────
+    // ── Articulations and fermatas (M7, D15) ────────────
     // Verified in the 4.6.5 source:
     //   - Cursor.add(ARTICULATION) sets the element's track, then
     //     Chord::addInternal -> undoAddElement (api cursor.cpp,
@@ -975,7 +975,7 @@ MuseScore {
         }
     }
 
-    // ── Falls, doits, plops, scoops on 4.7 (M32, DECISIONS.md D36) ───
+    // ── Falls, doits, plops, scoops on 4.7 (M32, D36) ───
     // Cursor.add crashes on a chord line without a note (D27) and the API
     // can't set that note, so MuseScore's re-pitch mode does it once per
     // part, on a temporary line that is then cloned. Verified in the 4.7.7
@@ -1114,7 +1114,7 @@ MuseScore {
         score.selection.clear();
     }
 
-    // ── Slurs (M14, DECISIONS.md D28) ────────────────────────────────
+    // ── Slurs (M14, D28) ────────────────────────────────
     // Verified in the 4.6.5 and 4.7.7 sources (same code):
     //   - Cursor.add(SLUR) -> default branch -> undoAddElement, whose spanner
     //     branch (shared with hairpins) also adds it to linked parts (dom/
@@ -1272,7 +1272,7 @@ MuseScore {
         return writeParts(score, "Claude: write section", parts);
     }
 
-    // ── Chord symbols and dynamics (M6, DECISIONS.md D14) ────────────
+    // ── Chord symbols and dynamics (M6, D14) ────────────
     //
     // Python sends ticks and ready-made values, already validated. Each
     // command is ONE undo step (startCmd/endCmd as in M2). Verified in the
@@ -1548,7 +1548,7 @@ MuseScore {
                  dynamics_removed: removedDyn, hairpins_removed: oldPins.length, hairpins_unread: unread };
     }
 
-    // ── Staff, technique and system text (M15, DECISIONS.md D29) ─────
+    // ── Staff, technique and system text (M15, D29) ─────
     // Verified in the 4.6.5 and 4.7.7 sources (same code unless noted):
     //   - STAFF_TEXT and PLAYTECH_ANNOTATION: Cursor.add default branch ->
     //     undoAddElement, "elements with Segment as parent": linked parts
@@ -1665,7 +1665,7 @@ MuseScore {
         return { written: params.items.length, removed: removed };
     }
 
-    // ── Red comments (M30, DECISIONS.md D39) ─────────────────────────
+    // ── Red comments (M30, D39) ─────────────────────────
     // Staff texts in the main score only, in a red of their own: that color
     // and excludeFromParts are how they are recognized. No other command sees
     // them (textKind, annotationsIn and scoreContent skip them).
@@ -1737,7 +1737,7 @@ MuseScore {
         }) };
     }
 
-    // ── Adding measures (M9, DECISIONS.md D17) ───────────────────────
+    // ── Adding measures (M9, D17) ───────────────────────
     //
     // Score.appendMeasures(n) is the only measure-adding call of the 4.6
     // Plugin API (api/v1/score.h). Verified in the 4.6.5 source: it runs
@@ -1800,7 +1800,7 @@ MuseScore {
     }
 
     // params: index (of the measure to insert before), count.
-    // M17, DECISIONS.md D32. The Plugin API has no insert call; MuseScore's
+    // M17, D32. The Plugin API has no insert call; MuseScore's
     // "insert-measure" action (same code in 4.6.5 and 4.7.7,
     // notationactioncontroller.cpp -> NotationInteraction::addBoxes) inserts
     // one bar before the selection, in the score and the parts
@@ -1896,7 +1896,7 @@ MuseScore {
         return { measures_before: before, measures_after: score.nmeasures, ties_removed: tiesRemoved, stretched: stretched };
     }
 
-    // ── Tune structure (M10, DECISIONS.md D19) ──────────────────────
+    // ── Tune structure (M10, D19) ──────────────────────
 
     // Name of a BarLineType value, looked up in the API enum so that no
     // number is hard-coded (names identical in 4.6.5 and 4.7.7 apitypes.h).
@@ -2595,7 +2595,7 @@ MuseScore {
         return ms.length;
     }
 
-    // ── Repeats, voltas, markers, jumps (M16, DECISIONS.md D31) ─────
+    // ── Repeats, voltas, markers, jumps (M16, D31) ─────
 
     // The markers (segno, coda...) and jumps (D.S....) of a measure: they
     // hang on the measure itself, not on a segment (Cursor.add, case JUMP /
@@ -2996,7 +2996,7 @@ MuseScore {
     // notationactioncontroller.cpp: src/notation/internal/ at v4.6.5,
     // src/notationscene/internal/ at v4.7.7). PluginAPI::cmd passes unknown
     // names through unchanged in both versions (qmlpluginapi.cpp). D18.
-    // ── Part layout (M18, DECISIONS.md D21) ─────────────────────────
+    // ── Part layout (M18, D21) ─────────────────────────
     //
     // Verified in 4.6.5 and 4.7.7 (api/v1) and live on 4.7.7:
     //   - curScore is the score of the tab in front, so a part when a part
@@ -3464,7 +3464,7 @@ MuseScore {
         return tonic;
     }
 
-    // ── Written keys of transposing instruments (M35, DECISIONS.md D42) ──
+    // ── Written keys of transposing instruments (M35, D42) ──
     // Verified in the 4.6.5 and 4.7.7 sources:
     //   - Staff.transpose(tick) follows the key: it is the interval between the
     //     written and the concert key, after the part's preference for sharps or
@@ -3793,7 +3793,7 @@ MuseScore {
         return { changed: changed };
     }
 
-    // ── Fixing the parts (M19, DECISIONS.md D21) ─────────────────────
+    // ── Fixing the parts (M19, D21) ─────────────────────
     //
     // These commands edit partScores in one command of the score in front,
     // main score or part: one undo step, shared by all tabs. Verified in the 4.6.5 and 4.7.7
@@ -4288,7 +4288,7 @@ MuseScore {
         return result || partJson(params.part, part, false);
     }
 
-    // ── Piano parts on one staff (M34, DECISIONS.md D41) ─────────────
+    // ── Piano parts on one staff (M34, D41) ─────────────
     //
     // clear: [{staff, tick, end}] = bars of the main score to empty; hide:
     // [{staff, tick}] = chord symbols to hide; parts: titles of the piano parts.
@@ -4375,7 +4375,7 @@ MuseScore {
         }
     }
 
-    // ── The conductor's score (M33, DECISIONS.md D40) ────────────────
+    // ── The conductor's score (M33, D40) ────────────────
     //
     // Verified in the 4.6.5 and 4.7.7 sources and live on 4.7.7:
     //   - Style.setValue is undoable and changes one score (see Fonts). Page
@@ -4853,7 +4853,7 @@ MuseScore {
         }
     }
 
-    // ── Shared secret (DECISIONS.md, D3) ────────────────────────────
+    // ── Shared secret (D3) ────────────────────────────
     // The MCP server writes a random token to ~/.musescore-bridge/token;
     // every request must carry it. FileIO is registered for plugins as
     // `import FileIO 3.0` (src/framework/extensions/api/v1/extapiv1.cpp).
@@ -4952,7 +4952,7 @@ MuseScore {
         statusColor = versionNote ? "#a05a00" : "#1b5e20";
         // Started before any score was opened: MuseScore then refuses some
         // notation commands (Concert Pitch, note input) in this session
-        // (found in M1 testing, DECISIONS.md D10).
+        // (found in M1 testing, D10).
         if (!root.curScore) {
             statusText = "Started with no score open: MuseScore may refuse Concert Pitch, note input... "
                 + "Restart MuseScore, open the score, then start the bridge.";

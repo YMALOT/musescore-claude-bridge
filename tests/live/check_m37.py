@@ -1,4 +1,4 @@
-"""Live M37 check: where chord symbols are shown (DECISIONS.md D44).
+"""Live M37 check: where chord symbols are shown (D44).
 
 Needs MuseScore with the bridge running, tests/fixtures/m19_parts.mscz open with
 its parts created, and the main score's tab in front:

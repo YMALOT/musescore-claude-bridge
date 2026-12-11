@@ -1,4 +1,4 @@
-"""Live M30 check: proofreading and red comments (DECISIONS.md D39).
+"""Live M30 check: proofreading and red comments (D39).
 
 Writes, then undoes. Works on any score with trumpets, main score in front:
     server/.venv/bin/python tests/live/harness.py run tests/live/check_m30.py --score tests/fixtures/m19_parts.mscz --parts

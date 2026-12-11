@@ -235,7 +235,7 @@ def test_section_not_empty_checked_per_part():
     assert len(params) == 2
 
 
-# ── Tuplets (M12, DECISIONS.md D25) ──────────────────────────────────
+# ── Tuplets (M12, D25) ──────────────────────────────────
 
 def trip(offset, pitches, dur="1/8", **kw):
     return {"measure": 1, "offset": offset, "duration": dur, "pitches": pitches, "tuplet": "3:2", **kw}

@@ -1,4 +1,4 @@
-"""Live M34 check: piano parts on one staff (DECISIONS.md D41).
+"""Live M34 check: piano parts on one staff (D41).
 
 tests/fixtures/m34_piano.mscz is the M19 score with, in the piano's bass staff:
 bars 1-12 the treble's slashes, 34-37 notes, 41-42 slashes under notes.

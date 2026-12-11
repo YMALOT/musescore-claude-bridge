@@ -1,4 +1,4 @@
-"""Pages of the conductor's score (M33, DECISIONS.md D40).
+"""Pages of the conductor's score (M33, D40).
 
 Printed two-sided with the title alone on page 1: page 2 is on the left, and pages turn after
 3, 5, 7... One system per page. The best place to turn is the end of a section,

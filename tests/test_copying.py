@@ -1,4 +1,4 @@
-"""copy_passage planning (M13, DECISIONS.md D26): intervals, spelling,
+"""copy_passage planning (M13, D26): intervals, spelling,
 event conversion, instrument mapping, range checks. No MuseScore needed."""
 
 import pytest

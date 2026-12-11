@@ -1,6 +1,6 @@
 """What each pitch class is against a chord symbol: chord tone, available
 tension, avoid note, or foreign. Jazz conventions, deliberately simple and
-editable; the categories feed warnings, never errors (DECISIONS.md D11).
+editable; the categories feed warnings, never errors (D11).
 
 Pitch classes are semitones above the root (0-11).
 """

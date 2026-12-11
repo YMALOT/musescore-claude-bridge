@@ -1,4 +1,4 @@
-"""Shared secret between the MCP server and the plugin (DECISIONS.md, D3).
+"""Shared secret between the MCP server and the plugin (D3).
 
 The server creates a random token in ~/.musescore-bridge/token on first use;
 the plugin reads the same file (FileIO.homePath() + "/.musescore-bridge/token")

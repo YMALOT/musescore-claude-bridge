@@ -1,4 +1,4 @@
-"""Adding measures at the end of the score (M9, DECISIONS.md D17) or
+"""Adding measures at the end of the score (M9, D17) or
 inserting them before a measure (M17, D32).
 
 The plugin adds them; this module checks the request and turns the measure

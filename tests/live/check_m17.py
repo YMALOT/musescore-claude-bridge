@@ -1,4 +1,4 @@
-"""Live M17 check: insert_measures (DECISIONS.md D32).
+"""Live M17 check: insert_measures (D32).
 
 Needs MuseScore 4.6/4.7 with the bridge (plugin 0.15.0) running and
 tests/fixtures/m5_e2e.musicxml open as the active score (4 bars, music on

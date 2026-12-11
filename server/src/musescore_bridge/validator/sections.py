@@ -1,4 +1,4 @@
-"""Several sections in one proposal (M20, DECISIONS.md D34): who belongs to
+"""Several sections in one proposal (M20, D34): who belongs to
 which section, who has the lead, and the checks between sections.
 
 Voices are indexes into the proposal's `voices`; a row is the parsed pitches

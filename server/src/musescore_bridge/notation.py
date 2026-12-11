@@ -1,4 +1,4 @@
-"""One way of writing texts, chord symbols and +/o signs (M19, DECISIONS.md D21).
+"""One way of writing texts, chord symbols and +/o signs (M19, D21).
 
 Pure Python; the preferences are in config/layout.yaml (`texts`, `chords`).
 """

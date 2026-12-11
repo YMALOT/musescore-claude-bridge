@@ -1,4 +1,4 @@
-"""Voicing validator (M3). Pure Python, no MuseScore. Policy: DECISIONS.md D11;
+"""Voicing validator (M3). Pure Python, no MuseScore. Policy: D11;
 several sections together: D34 (sections.py).
 
 Input (a sequence of vertical slices with stable voices, top to bottom in

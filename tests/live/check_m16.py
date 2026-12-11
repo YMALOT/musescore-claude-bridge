@@ -1,4 +1,4 @@
-"""Live M16 check: repeats, endings, markers and jumps (DECISIONS.md D31).
+"""Live M16 check: repeats, endings, markers and jumps (D31).
 
 Needs MuseScore 4.7 with the bridge (plugin 0.13.0) running and
 tests/fixtures/m5_e2e.musicxml open as the active score (no repeats yet,

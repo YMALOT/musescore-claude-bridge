@@ -1,4 +1,4 @@
-"""Piano parts on one staff, two where the left hand is written (M34, DECISIONS.md D41).
+"""Piano parts on one staff, two where the left hand is written (M34, D41).
 
 Slashes leave the voicing to the pianist: in both staves at once, the bass
 staff's say nothing more and become rests. The part then hides the bass staff

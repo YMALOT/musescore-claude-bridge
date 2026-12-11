@@ -1,4 +1,4 @@
-"""Mute changes announced on the rests before them (M36, DECISIONS.md D43).
+"""Mute changes announced on the rests before them (M36, D43).
 
 The arranger's rule: wherever a brass player has a mute, "To cup" (or the mute's
 name) stands a few bars earlier, on the first rest after the last notes played

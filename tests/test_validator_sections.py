@@ -1,4 +1,4 @@
-"""Validator, several sections together (M20, DECISIONS.md D34)."""
+"""Validator, several sections together (M20, D34)."""
 
 import pytest
 

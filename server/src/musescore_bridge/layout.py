@@ -1,4 +1,4 @@
-"""Part layout: checks (M18) and fixes (M19). DECISIONS.md D21, rules in SPECS.md.
+"""Part layout: checks (M18) and fixes (M19). D21, rules in SPECS.md.
 
 Pure Python on the plugin's getPartLayout reply: no MuseScore needed. Bars
 are handled by index (0-based, same in the main score and the parts);

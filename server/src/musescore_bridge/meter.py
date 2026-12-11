@@ -1,4 +1,4 @@
-"""Time signatures before export (M19, DECISIONS.md D21): does the tempo use their
+"""Time signatures before export (M19, D21): does the tempo use their
 beat, is the sign right, are the bars as long as it says, and could 4/4 be C and 2/2 a barred C?"""
 
 from __future__ import annotations

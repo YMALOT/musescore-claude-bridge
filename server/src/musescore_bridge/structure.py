@@ -1,4 +1,4 @@
-"""Applying a tune structure (M10, DECISIONS.md D19; repeats and jumps M16, D31).
+"""Applying a tune structure (M10, D19; repeats and jumps M16, D31).
 
 Pure Python: checks the sections, turns them into a plan of measure
 indexes for the plugin, and checks the score read back afterwards.

@@ -1,7 +1,7 @@
 """Run a separate MuseScore test instance on a virtual display (Linux).
 
 Lets Claude run the live checks without touching the user's desktop session
-(DECISIONS.md D23, D24). The instance gets:
+(D23, D24). The instance gets:
   - its own throwaway home (~/.cache/claude-score-live/home): settings,
     plugins and session files there, never in the real ~/.config etc.;
   - its own X display (Xvfb :87), so no window shows on the desktop;

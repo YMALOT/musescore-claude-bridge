@@ -1,4 +1,4 @@
-"""Live M33 check: the conductor's score (DECISIONS.md D40).
+"""Live M33 check: the conductor's score (D40).
 
 Needs MuseScore with the bridge running, tests/fixtures/m19_parts.mscz open with
 its parts created, and the main score's tab in front:

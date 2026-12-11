@@ -1,4 +1,4 @@
-# Which config/ranges.yaml instrument a score staff is (M13, DECISIONS.md D26).
+# Which config/ranges.yaml instrument a score staff is (M13, D26).
 # Used to range-check copy_passage and validate_voicings (voices given by staff
 # index), and shown by get_score_info as range_instrument (M22, D38).
 #

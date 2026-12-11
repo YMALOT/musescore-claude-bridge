@@ -1,4 +1,4 @@
-"""Where chord symbols are shown (M37, DECISIONS.md D44).
+"""Where chord symbols are shown (M37, D44).
 
 The arranger's rule: in the conductor's score, on the piano and the lead sax only; in
 a wind part, only where the player improvises (slashes: solos and fills).

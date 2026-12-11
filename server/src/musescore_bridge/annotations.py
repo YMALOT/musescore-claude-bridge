@@ -1,4 +1,4 @@
-"""Plan and verify chord-symbol and dynamics writes (M6, DECISIONS.md D14).
+"""Plan and verify chord-symbol and dynamics writes (M6, D14).
 
 Same contract as writing.py (D9): everything is checked here before the
 score is touched, the plugin gets ticks and ready-made values, and the

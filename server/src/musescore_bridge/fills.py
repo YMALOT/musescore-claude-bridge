@@ -1,4 +1,4 @@
-"""Fills in wind parts (M19, DECISIONS.md D21).
+"""Fills in wind parts (M19, D21).
 
 The arranger's rule: "fill" or "fills" in a wind part is a short improvisation. The
 player sees the chord symbols, and slashes on the beats left empty. How long:

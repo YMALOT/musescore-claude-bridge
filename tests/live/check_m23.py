@@ -1,4 +1,4 @@
-"""Live M23 check: get_score_overview against read_passage (DECISIONS.md D37).
+"""Live M23 check: get_score_overview against read_passage (D37).
 
 Reads only, works on any open score (main score's tab in front). Every bar
 the overview calls empty must have no note in read_passage, and the reverse.

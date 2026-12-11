@@ -1,4 +1,4 @@
-"""Live M14 check: slurs (DECISIONS.md D28).
+"""Live M14 check: slurs (D28).
 
 Needs MuseScore 4.6/4.7 with the bridge running and
 tests/fixtures/m5_e2e.musicxml open as the active score (lead trumpet on

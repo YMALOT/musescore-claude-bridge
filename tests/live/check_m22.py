@@ -1,7 +1,7 @@
 """Live M22 check, and the overview from a part's tab (M23). Reads only.
 
 Needs tests/fixtures/m19_parts.mscz with its parts open, main score in front
-(DECISIONS.md D37, D38). Clicks the parts' tabs, so only with the harness:
+(D37, D38). Clicks the parts' tabs, so only with the harness:
     server/.venv/bin/python tests/live/harness.py run tests/live/check_m22.py --score tests/fixtures/m19_parts.mscz --parts
 """
 

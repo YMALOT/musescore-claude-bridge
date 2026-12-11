@@ -1,4 +1,4 @@
-"""Live M36 check: mutes announced on the rests before them (DECISIONS.md D43).
+"""Live M36 check: mutes announced on the rests before them (D43).
 
 Needs MuseScore with the bridge running, tests/fixtures/m19_parts.mscz open with
 its parts created, and the main score's tab in front:

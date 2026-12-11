@@ -1,4 +1,4 @@
-"""Score overview (M23, DECISIONS.md D37): who plays where, in one compact reply.
+"""Score overview (M23, D37): who plays where, in one compact reply.
 
 Pure Python on two plugin replies that already exist: getScoreInfo, and the
 main score's bars as getPartLayout counts them (notes, slashes, rests and

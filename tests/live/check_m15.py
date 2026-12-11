@@ -1,4 +1,4 @@
-"""Live M15 check: staff, technique and system text (DECISIONS.md D29).
+"""Live M15 check: staff, technique and system text (D29).
 
 Needs MuseScore 4.6/4.7 with the bridge running and
 tests/fixtures/m5_e2e.musicxml open as the active score (four Bb trumpets).

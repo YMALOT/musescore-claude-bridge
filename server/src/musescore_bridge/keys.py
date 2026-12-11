@@ -1,4 +1,4 @@
-"""Written keys and spellings of transposing instruments (M35, DECISIONS.md D42).
+"""Written keys and spellings of transposing instruments (M35, D42).
 
 Pure Python. All in fifths, like MuseScore's TPCs: a key is its number of
 sharps (flats negative), and a written note is the concert note moved by

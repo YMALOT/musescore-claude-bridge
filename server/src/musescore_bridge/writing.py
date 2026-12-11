@@ -95,7 +95,7 @@ def _is_note_value(f: Fraction) -> bool:
 
 
 def group_tuplets(planned: list[dict]) -> None:
-    """Split the tuplet events into tuplets (M12, DECISIONS.md D25).
+    """Split the tuplet events into tuplets (M12, D25).
 
     Consecutive events with the same ratio, back to back in one measure, are
     cut into tuplets: a tuplet closes as soon as the written (nominal) values

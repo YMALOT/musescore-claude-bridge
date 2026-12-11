@@ -1,4 +1,4 @@
-"""Slurs (M14, DECISIONS.md D28): reading, write planning, read-back
+"""Slurs (M14, D28): reading, write planning, read-back
 comparison, copying. No MuseScore needed."""
 
 import pytest

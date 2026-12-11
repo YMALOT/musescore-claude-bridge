@@ -1,4 +1,4 @@
-"""One font family for the music, the texts and the chord symbols (M19, DECISIONS.md D21).
+"""One font family for the music, the texts and the chord symbols (M19, D21).
 
 Style names from MuseScore's styledef.cpp (4.7.7; 4.6.5 has no whammyBar). Left
 alone: Roman numerals and figured bass (special fonts), tablature and fretboard

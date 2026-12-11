@@ -1,4 +1,4 @@
-"""Plan and verify write_text (M15, DECISIONS.md D29): staff, technique and
+"""Plan and verify write_text (M15, D29): staff, technique and
 system text. Same contract as annotations.py: checked here first, the
 plugin gets ticks and ready-made values, the result is read back.
 

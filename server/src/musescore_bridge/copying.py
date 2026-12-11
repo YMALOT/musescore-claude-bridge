@@ -1,4 +1,4 @@
-"""copy_passage (M13, DECISIONS.md D26): copy one staff's passage to other
+"""copy_passage (M13, D26): copy one staff's passage to other
 staves, transposed by a spelled interval, as one write_section.
 
 Pure Python: the source is read with read_passage, turned back into write

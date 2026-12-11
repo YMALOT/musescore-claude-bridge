@@ -1,4 +1,4 @@
-"""How the rests inside a bar are written (M18, DECISIONS.md D21).
+"""How the rests inside a bar are written (M18, D21).
 
 The arranger's rule: rests are grouped by beat or by several beats. A rest that
 starts off the beat stops at the next beat, so an eighth note is never
