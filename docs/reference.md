@@ -1,7 +1,7 @@
 # MuseScore Bridge: reference
 
 Every tool, the full install, configuration and debugging. For a first look, see the
-[README](../README.md).
+[overview](../README.md); to install, see [Getting started](getting-started.md).
 
 Lets Claude (Claude Code or Claude Desktop) read and write passages in the
 score open in MuseScore Studio, through an MCP server and a MuseScore plugin.

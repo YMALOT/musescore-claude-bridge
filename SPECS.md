@@ -818,6 +818,7 @@ config/ranges.yaml
 config/low_interval_limits.yaml
 docs/arranging-rules.md
 tests/
-README.md              # install + usage
+README.md              # overview (landing page)
+docs/getting-started.md  # install + first use
 TESTING.md
 ```
