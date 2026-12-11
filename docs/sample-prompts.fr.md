@@ -71,7 +71,7 @@ Ce qu'il faut dire :
 
 Claude répond avec les mesures de chaque section (« A : 5-13, B : 14-21 »),
 relues dans la partition. Servez-vous de ces numéros dans les demandes
-suivantes. Quand les parties seront préparées, les noms des sections
+suivantes. Quand les partitions seront préparées, les noms des sections
 passeront à côté de lettres encadrées (A, B, C).
 
 ## Arranger
@@ -123,14 +123,14 @@ et vous recevez un compte rendu mesure par mesure. Nommez une technique
 >
 > *« Lis-moi la ligne de basse des mesures 49 à 56. »*
 
-## Préparer les parties
+## Préparer les partitions
 
-Ouvrez d'abord les parties dans MuseScore (**Parties → Tout ouvrir**,
+Ouvrez d'abord les partitions dans MuseScore (**Parties → Tout ouvrir**,
 *Parts → Open all*) et cliquez sur l'onglet de la partition principale.
 
-> *« Prépare l'export des parties. »*
+> *« Prépare l'export des partitions. »*
 
-La première fois, Claude montre le style qu'il va appliquer, pour les parties
+La première fois, Claude montre le style qu'il va appliquer, pour les partitions
 comme pour le conducteur, et vous demande si vous voulez le changer :
 
 - les polices ;
@@ -142,19 +142,19 @@ comme pour le conducteur, et vous demande si vous voulez le changer :
   affichent les accords.
 
 Vos réponses sont enregistrées dans `~/.musescore-bridge/preferences.yaml` et
-servent pour toutes les partitions suivantes, sans nouvelle question. Tapez
+servent pour tous les arrangements suivants, sans nouvelle question. Tapez
 `/setup` pour les changer.
 
 Demandes plus ciblées :
 
-> *« Est-ce que je peux exporter les parties ? »* (vérifie seulement, ne
+> *« Est-ce que je peux exporter les partitions ? »* (vérifie seulement, ne
 > change rien)
 >
 > *« Prépare le conducteur en A4. »*
 >
-> *« Refais la mise en page de la partie de trompette 2. »*
+> *« Refais la mise en page de la partition de trompette 2. »*
 >
-> *« Mets les textes sous la portée dans la partie de basse. »*
+> *« Mets les textes sous la portée dans la partition de basse. »*
 
 ## Préférences
 

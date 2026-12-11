@@ -4,10 +4,10 @@
 
 ### Des partitions de qualité professionnelle, plus vite.
 
-**Construisez** la forme, **arrangez** les lignes, **harmonisez** les pupitres, **livrez** les parties.
+**Construisez** la forme, **arrangez** les lignes, **harmonisez** les pupitres, **livrez** les partitions.
 
 Demandez à Claude, avec vos mots, de mettre en place une forme, d'harmoniser
-un pupitre, de relire les parties ou de les préparer pour l'impression, et
+un pupitre, de relire les partitions ou de les préparer pour l'impression, et
 regardez la partition ouverte dans MuseScore Studio se mettre à jour. Les
 décisions musicales restent les vôtres ; Claude fait les clics.
 
@@ -16,8 +16,8 @@ décisions musicales restent les vôtres ; Claude fait les clics.
 
 **[Bien démarrer](docs/getting-started.fr.md)** · [Exemples de demandes](docs/sample-prompts.fr.md) · [Référence](docs/reference.md) (en anglais)
 
-Conçu pour les **partitions de big band** : arrangement, copie des parties,
-préparation d'une partition pour la répétition. Une grande partie sert pour
+Conçu pour le **big band** : arrangement, copie des partitions, préparation
+d'un arrangement pour la répétition. Une grande partie sert pour
 n'importe quelle formation. Libre et gratuit, tourne sur votre ordinateur,
 pour MuseScore Studio 4.6 et 4.7.
 
@@ -32,7 +32,7 @@ Coda en une seule étape.
 Donnez à Claude la ligne lead et la technique (position serrée à quatre voix,
 drop 2, voicings écartés...). Il propose des voicings, vérifie chaque note
 (tessiture de l'instrument, limites des intervalles graves, croisements de voix,
-conduite des lignes), explique ses choix et écrit toutes les parties d'un coup.
+conduite des lignes), explique ses choix et écrit toutes les voix d'un coup.
 
 **« Je découvre les fausses notes en répétition. »**
 *« Relis les saxophones »* signale les erreurs probables en commentaires rouges
@@ -40,9 +40,9 @@ sous les notes : une note qui frotte contre l'accord, des indications qui
 diffèrent dans un pupitre, un changement de sourdine oublié, une note hors
 tessiture.
 
-**« La copie des parties, ce sont des heures de nettoyage une fois la musique
+**« La copie des partitions, ce sont des heures de nettoyage une fois la musique
 finie. »**
-Une seule demande, *« prépare l'export des parties »*, déroule toute la liste du
+Une seule demande, *« prépare l'export des partitions »*, déroule toute la liste du
 copiste : accords chiffrés seulement là où ils sont lus, silences regroupés par
 temps, sourdines annoncées sur les silences qui les précèdent (« To cup »),
 tonalités lisibles pour les instruments transpositeurs, numéros de mesure, sauts
@@ -58,15 +58,15 @@ transpositeurs.
 - **Arranger un shout chorus.** Écrivez la ligne lead, demandez les voicings des
   cuivres en dessous, écoutez, demandez du drop 2 sur les notes longues, gardez
   ce qui marche.
-- **Répétition demain.** La partition est finie à 23 h. Demandez la préparation
-  des parties, lisez la courte liste de ce qui reste, exportez.
+- **Répétition demain.** L'arrangement est fini à 23 h. Demandez la préparation
+  des partitions, lisez la courte liste de ce qui reste, exportez.
 - **Relever un enregistrement.** Mettez d'abord la forme en place, entrez les
   lignes, puis demandez *« qui joue quoi dans le deuxième chorus ? »* ou
   *« lis-moi la ligne de basse des mesures 49 à 56 »* pour vérifier.
-- **Vérifier les parties d'un copiste ou d'un élève.** Faites relire toute la
-  partition et passez les commentaires rouges un par un.
+- **Vérifier les partitions d'un copiste ou d'un élève.** Faites tout relire
+  et passez les commentaires rouges un par un.
 - **Uniformiser le répertoire d'un orchestre.** Mêmes polices, même style
-  d'accords chiffrés et même numérotation des mesures dans chaque partition,
+  d'accords chiffrés et même numérotation des mesures dans chaque arrangement,
   réglés une fois dans vos préférences.
 
 D'autres exemples, avec la formulation exacte qui marche :

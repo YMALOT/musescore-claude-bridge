@@ -22,8 +22,8 @@ tessitures et registres sur son article [« Instrumentation »](https://www.evan
   écrit ». Ne jamais reconstituer un arrangement existant de mémoire : travailler
   uniquement à partir du lead, des accords chiffrés et du rythme de la
   partition, plus ces conventions.
-- Toutes les hauteurs sont en **sons réels**. MuseScore gère les parties
-  transpositrices.
+- Toutes les hauteurs sont en **sons réels**. MuseScore gère les instruments
+  transpositeurs.
 - L'arrangeur juge à l'oreille. Chaque choix est donné dans le compte rendu
   pour pouvoir être vérifié.
 
@@ -58,7 +58,7 @@ tessitures et registres sur son article [« Instrumentation »](https://www.evan
    (les trous deviennent des silences), pour qu'une seule annulation retire
    toute l'harmonisation ; une portée seule peut utiliser `write_passage`.
    Mode `fail_if_not_empty` sauf si l'on demande de remplacer. Vérifier
-   `verified` (global et par partie).
+   `verified` (global et par portée).
 7. **Les indications suivent le lead** : chaque voix reçoit les nuances et
    soufflets que l'arrangeur a écrits sur le lead (ou sur la portée qui les
    porte), sauf demande contraire ou s'ils ne s'appliquent pas (une voix en
@@ -74,7 +74,7 @@ tessitures et registres sur son article [« Instrumentation »](https://www.evan
    leurs formes droites « slide » peuvent être écrits ; les autres indications
    du lead (accent doux, appui...) sont listées dans le compte rendu, à
    ajouter à la main. Falls, doits, plops et scoops s'écrivent sur MuseScore
-   4.7, et sur 4.6 dans une partition sans parties (`get_score_info` →
+   4.7, et sur 4.6 dans un fichier sans partitions séparées (`get_score_info` →
    `falls_writable`). Toujours les donner dans les événements : si l'écriture
    en renvoie dans `add_by_hand`, les lister dans le compte rendu pour que
    l'arrangeur les ajoute depuis la palette. Un fall ou un doit concerne tout

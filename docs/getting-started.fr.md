@@ -64,8 +64,8 @@ commande sous `mcpServers` (exemple dans la
    **`/setup`**. Claude vérifie la connexion et vous demande vos préférences :
    - **les polices** : manuscrites jazz (Petaluma ou MuseJazz) ou gravées (Leland) ;
    - **les accords chiffrés** : jazz (C-7, C^, C07) ou standard (Cm7, Cmaj7, Cm7(b5)) ;
-   - **les numéros de mesure** dans les parties : toutes les 2, 4 ou 8 mesures ;
-   - **les étapes à sauter** en préparant les parties (fills, sourdines
+   - **les numéros de mesure** dans les partitions : toutes les 2, 4 ou 8 mesures ;
+   - **les étapes à sauter** en préparant les partitions (fills, sourdines
      annoncées sur les silences...) ;
    - **le conducteur** : A3 ou A4, mesures par page, et quelles portées
      affichent les accords ;
@@ -75,7 +75,7 @@ commande sous `mcpServers` (exemple dans la
    Elles sont enregistrées dans `~/.musescore-bridge/preferences.yaml`, hors du
    code : les mises à jour les conservent. Relancez `/setup` quand vous voulez
    les changer. Sans `/setup`, la première « préparation de l'export » montre le
-   style qu'elle va appliquer aux parties et au conducteur, et demande s'il faut
+   style qu'elle va appliquer aux partitions et au conducteur, et demande s'il faut
    le changer ; votre réponse est enregistrée de la même façon.
 3. Demandez à Claude de « ping MuseScore » : il répond avec la version de
    MuseScore et le titre de votre partition. Tout est prêt.
@@ -88,10 +88,10 @@ commande sous `mcpServers` (exemple dans la
   du pont prend le focus.
 - **Vous avez changé d'avis ?** Ctrl+Z (Cmd+Z) dans MuseScore, ou demandez à
   Claude d'annuler. Chaque demande est une seule étape d'annulation (la mise en
-  page des parties en compte une par partie).
-- **Avant de préparer les parties**, créez-les dans MuseScore (**Parties → Tout
+  page des partitions en compte une par partition).
+- **Avant de préparer les partitions**, créez-les dans MuseScore (**Parties → Tout
   ouvrir**, *Parts → Open all*) et cliquez sur l'onglet de la partition principale.
-- Les deux procédures guidées, `/setup` et « prépare l'export des parties », sont
+- Les deux procédures guidées, `/setup` et « prépare l'export des partitions », sont
   des skills de Claude Code. Claude Code les trouve quand il tourne dans ce
   dossier. Pour les utiliser partout, copiez les dossiers de `.claude/skills/`
   dans `~/.claude/skills/`. Dans Claude Desktop, demandez directement les outils.
