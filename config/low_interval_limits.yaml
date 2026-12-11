@@ -1,0 +1,21 @@
+# Low-interval limits (concert pitch): for two ADJACENT voices forming the
+# interval below, the LOWER note must not be lower than the limit, or the
+# sound gets muddy. Intervals larger than an octave are not checked.
+#
+# Seeded with the commonly cited table on 2026-10-29.
+# STATUS: confirmed 2026-12-10.
+
+status: confirmed
+
+limits:              # interval in semitones: lowest acceptable lower note
+  1: E3              # minor 2nd
+  2: Eb3             # major 2nd
+  3: C3              # minor 3rd
+  4: Bb2             # major 3rd
+  5: A2              # perfect 4th
+  6: B2              # tritone
+  7: Bb1             # perfect 5th
+  8: F2              # minor 6th
+  9: F2              # major 6th
+  10: F2             # minor 7th
+  11: F2             # major 7th

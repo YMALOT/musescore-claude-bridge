@@ -1,0 +1,153 @@
+# Instrument ranges and tone registers, in CONCERT (sounding) pitch.
+#
+# practical: comfortable section writing; notes outside -> warning
+# extreme:   limits for this context; notes outside -> error
+# transposition: concert -> written, [diatonic steps, semitones] (for messages)
+# section: the big band section the instrument belongs to (D34)
+# zones: tone-colour registers inside the range. Each zone has a base
+#   `severity` (ignore / info / warning / error) and optional overrides,
+#   applied in this order: `soft` (slice dynamic p or pp), `lead` (top voice
+#   of the slice), `bottom` (bottom voice of the slice).
+#
+# Source for ranges and zones: Evan Rogers, "Big band arranging:
+# instrumentation", https://www.evanrogersmusic.com/blog-contents/big-band-arranging/instrumentation
+# (text only; the range charts there are images), plus common references.
+# Seeded 2026-10-29. STATUS: confirmed 2026-12-10. Your players and ear have the last word.
+# Level: values chosen for a pro / semi-pro band (confirmed 2026-10-29). For
+# amateur players, the source suggests dropping about a 4th at the top and
+# bottom of the practical ranges (except the bari's low end).
+
+alto_sax:                  # Eb, sounds a major 6th below written
+  status: confirmed
+  section: saxes
+  transposition: [5, 9]
+  practical: [Db3, Eb5]    # written Bb3 - C6
+  extreme: [Db3, A5]       # written Bb3 - F#6 (no altissimo in big band writing)
+  zones:
+    - range: [Db3, F3]     # written Bb3 - D4
+      character: "bottom notes: thickest sound, hard to play quietly"
+      severity: info
+      soft: warning
+    - range: [Gb3, A3]     # written Eb4 - F#4
+      character: "bottom third of the range: quiet playing is difficult"
+      severity: ignore
+      soft: info
+    - range: [E4, E4]      # written C#5
+      character: "written middle C#: few keys down, weak and unstable colour"
+      severity: info
+    - range: [E5, A5]      # written C#6 - F#6
+      character: "top of the range: intonation troublesome"
+      severity: warning
+      lead: info
+
+tenor_sax:                 # Bb, sounds a major 9th below written
+  status: confirmed
+  section: saxes
+  transposition: [8, 14]
+  practical: [Ab2, Bb4]    # written Bb3 - C6
+  extreme: [Ab2, E5]       # written Bb3 - F#6
+  zones:
+    - range: [Ab2, C3]     # written Bb3 - D4
+      character: "bottom notes: thick and breathy, hard to play quietly"
+      severity: info
+      soft: warning
+    - range: [Db3, E3]     # written Eb4 - F#4
+      character: "low register: quiet playing is difficult"
+      severity: ignore
+      soft: info
+    - range: [B3, B3]      # written C#5
+      character: "written middle C#: few keys down, weak and unstable colour"
+      severity: info
+    - range: [B4, E5]      # written C#6 - F#6
+      character: "top of the range: intonation troublesome"
+      severity: warning
+      lead: info
+
+baritone_sax:              # Eb, sounds an octave + major 6th below written
+  status: confirmed
+  section: saxes
+  transposition: [12, 21]
+  practical: [C2, C4]      # written A3 - A5
+  extreme: [C2, A4]        # written A3 - F#6
+  zones:
+    - range: [C2, C2]      # written low A
+      character: "written low A: needs a low-A horn (pros, some semi-pros)"
+      severity: info
+    - range: [C2, F2]      # written A3 - D4
+      character: "bottom fifth: more resistance, but idiomatic and encouraged"
+      severity: ignore
+      soft: info
+    - range: [E3, E3]      # written C#5
+      character: "written middle C#: few keys down, weak and unstable colour"
+      severity: info
+    - range: [Db4, A4]     # written A#5 - F#6
+      character: "high for a bari: balance and intonation problems, not idiomatic"
+      severity: warning
+
+trumpet:                   # Bb section trumpet, sounds a major 2nd below written
+  status: confirmed
+  section: trumpets
+  transposition: [1, 2]
+  practical: [E3, F5]      # written F#3 - G5 ("keep it on the stave")
+  extreme: [E3, Bb5]       # written F#3 - C6 (double C: lead only)
+  zones:
+    - range: [E3, E4]      # written F#3 - F#4
+      character: "lowest octave: unfocused, limited fingerings (fine for a strong 4th)"
+      severity: info
+      bottom: ignore
+
+lead_trumpet:              # same instrument, lead book
+  status: confirmed
+  section: trumpets
+  transposition: [1, 2]
+  practical: [E3, C6]      # written F#3 - D6
+  extreme: [E3, G6]        # written F#3 - A6
+  zones:
+    - range: [E3, E4]      # written F#3 - F#4
+      character: "lowest octave: unfocused"
+      severity: info
+    - range: [Gb5, C6]     # written G#5 - D6
+      character: "above the stave: risky on sustained notes, check your lead player"
+      severity: info
+
+flugelhorn:                # Bb, sounds a major 2nd below written (trumpet doubling)
+  status: confirmed           # common references, not from the source above
+  section: trumpets
+  transposition: [1, 2]
+  practical: [E3, Eb5]     # written F#3 - F5 (same bottom as trumpet: 3 valves)
+  extreme: [E3, Ab5]       # written F#3 - Bb5
+  zones:
+    - range: [E3, G3]      # written F#3 - A3
+      character: "bottom notes: a little fuzzy, fine inside a section"
+      severity: ignore
+      soft: info
+    - range: [D5, Ab5]     # written E5 - Bb5
+      character: "upper register: loses its warmth, tires quickly"
+      severity: warning
+      lead: info
+
+trombone:                  # tenor trombone, concert pitch (bass clef)
+  status: confirmed
+  section: trombones
+  transposition: [0, 0]
+  practical: [E2, G4]      # bass-staff E up to a few ledger lines above
+  extreme: [E2, F5]
+  zones:
+    - range: [E2, B2]      # below the C on the bass staff
+      character: "below bass-staff C: needs an F trigger; keep for the lowest trombone"
+      severity: warning
+      bottom: info
+    - range: [F4, G4]
+      character: "high: strained, better for the lead trombone"
+      severity: info
+
+bass_trombone:             # Trombone 4 is always a bass trombone (2026-10-29)
+  status: confirmed
+  section: trombones
+  transposition: [0, 0]
+  practical: [Bb1, C4]
+  extreme: [Bb0, Bb4]
+  zones:
+    - range: [Db4, Bb4]    # above middle C
+      character: "above middle C: rarely needed and sounds weak"
+      severity: warning

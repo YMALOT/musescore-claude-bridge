@@ -1,0 +1,27 @@
+[project]
+name = "musescore-bridge"
+version = "0.1.0"
+description = "MCP server bridging Claude to a score open in MuseScore Studio 4.6/4.7"
+requires-python = ">=3.13"
+dependencies = [
+    "mcp>=2.3,<3",
+    "websockets>=17,<18",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9",
+    "pytest-asyncio>=1.4",
+    "music21>=10",  # only to generate test fixtures
+]
+
+[project.scripts]
+musescore-bridge = "musescore_bridge.server:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

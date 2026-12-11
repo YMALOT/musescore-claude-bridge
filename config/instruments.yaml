@@ -1,0 +1,32 @@
+# Which config/ranges.yaml instrument a score staff is (M13, DECISIONS.md D26).
+# Used to range-check copy_passage and validate_voicings (voices given by staff
+# index), and shown by get_score_info as range_instrument (M22, D38).
+#
+# ids: MuseScore instrument id (get_score_info "instrument_id") -> ranges.yaml
+#   name. Ids checked in share/instruments/instruments.xml of MuseScore 4.6.5
+#   and 4.7.7 (identical for these).
+# staff_names: checked first, in order. A case-insensitive regular
+#   expression on the staff name (as get_score_info shows it), applied only
+#   when the staff's id maps to one of `for`. Yours to change.
+
+ids:
+  bb-trumpet: trumpet
+  trumpet: trumpet          # "Trumpet" in C
+  c-trumpet: trumpet
+  flugelhorn: flugelhorn
+  alto-saxophone: alto_sax
+  tenor-saxophone: tenor_sax
+  baritone-saxophone: baritone_sax
+  trombone: trombone
+  tenor-trombone: trombone
+  bass-trombone: bass_trombone
+
+staff_names:
+  # The lead book: trumpet 1 or a staff named "Lead".
+  - match: '(\blead\b|\b1$)'
+    for: [trumpet]
+    instrument: lead_trumpet
+  # Trombone 4 is always a bass trombone (docs/arranging-rules.md, section 5).
+  - match: '\b4$'
+    for: [trombone]
+    instrument: bass_trombone

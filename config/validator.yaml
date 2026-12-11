@@ -1,0 +1,45 @@
+# Validator settings (DECISIONS.md D11). Editable.
+
+# Horizontal (each voice as a line)
+inner_leap_semitones: 7     # inner-voice leap above this -> warning (7 = perfect 5th)
+max_leap_semitones: 12      # any voice leaping more than an octave -> warning
+
+# Harmonic findings on notes this short or shorter are only `info`
+short_note: "1/8"
+
+# Spacing: gap between adjacent voices (except the bottom pair) above this,
+# outside a declared spread -> warning
+max_upper_spacing_semitones: 12
+
+# Several sections together (DECISIONS.md D34)
+# A unison between two sections is reported only when isolated. It is taken
+# as a doubling on purpose when more than this share of a section's notes is
+# also played by the rest of the band, in the slice or over the passage...
+doubled_section_share: 0.5
+# ...or when the two voices stay together this many slices in a row
+doubled_line_slices: 3
+# A tension doubled in octaves between sections, with its lower note below
+# this (concert) -> warning. Confirmed 2026-12-10.
+low_tension_below: E3
+
+# Severity per check: error / warning / info
+severity:
+  range_extreme: error
+  range_practical: warning
+  low_interval: error
+  crossing: warning
+  spacing: warning
+  avoid_note: warning
+  foreign_note: warning
+  minor_ninth: warning
+  doubling: warning
+  leap: warning
+  awkward_interval: warning
+  respelling: warning
+  contour: warning
+  overlap: info
+  approach: warning
+  planing: warning
+  section_unison: warning
+  above_lead: warning
+  low_tension_doubling: warning

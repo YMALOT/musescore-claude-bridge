@@ -1,0 +1,130 @@
+# Part layout checker settings (M18, DECISIONS.md D21; rules in SPECS.md,
+# "Part layout checker"). Yours to change.
+
+# Pages after which the player has to turn or change sheets. even = printed
+# single-sided, two pages side by side on the stand: 1-2, then 3-4 (or
+# double-sided with page 1 on the left). odd = double-sided, page 1 on the
+# right. none = never
+turn_after: even
+# Bars of rest in a row needed at a turn, before it, after it or across it
+turn_min_rest_bars: 2
+
+# Chord symbols in rhythm section parts are hidden over rests longer than this
+rhythm_chords_max_rest_bars: 4
+
+# A section never starts with fewer bars than this left in the line
+min_bars_after_section_start: 2
+
+# Measure numbers in every part: section starts, every N bars from there, and
+# each entry after a rest
+measure_numbers_every: 4
+
+# Texts (style, mutes...) go below the staff in the parts. For these MuseScore
+# instrument ids (regular expression), only system texts do: in a drum kit
+# part, a staff text above may point at a line (cowbell)
+staff_texts_left_alone: 'drum-?(set|kit)'
+
+# Fonts of the score and all its parts (use_fonts). Petaluma comes with
+# MuseScore; Petaluma Script (letters) and Bandstand Text (Petaluma's signs, with
+# bigger circles, flats and sharps for the chord symbols) have to be installed on
+# each computer (README.md). MuseScore's other handwritten set needs nothing:
+# MuseJazz, then MuseJazz Text for the three others
+fonts:
+  music: Petaluma
+  music_text: Bandstand Text    # music signs inside texts and chord symbols
+  text: Petaluma Script
+  chords: Petaluma Script
+  stack_alterations: true       # in chord symbols, (b9 #5) one above the other; off in old scores
+  offset_bass: true             # in C7/G, the G lower and to the right
+
+# How texts are written in the score and the parts (unify_notation)
+texts:
+  capital: true                 # at the start of each text
+  small: '(de)?cresc|dim|rall|rit|poco|molto|sempre|simile'   # except these
+  spelling:                     # whole words, any case: how they are written
+    harmon: Harmon
+    latin: Latin
+    'comp\.': comp
+
+# Words shortened in the instrument name at the top of each part (unify_notation);
+# the names in the main score stay as they are
+part_names:
+  Saxophone: Sax.
+
+# In a wind part, a text that starts like this is a short improvisation (write_fills):
+# chord symbols, and slashes on the empty beats. "fill": to the end of the bar;
+# "fills": to the next note or the end of the section (case-insensitive regular expression)
+fill_text: '^\W*(?:(?:short|soft|light|sparse)\s+)?fills?\b'
+
+# Brass players are told to change mutes ahead (announce_mutes): "To cup" on the first
+# rest after the last notes without it
+mute_notice:
+  instruments: 'trumpet|cornet|flugelhorn|trombone|tuba|(?<!english-)(?<!basset-)\bhorn\b|brass'   # MuseScore instrument ids
+  min_rest: "1/4"               # of a whole note: no text in a shorter rest, the change is reported
+
+# Chord symbols, as typed in MuseScore: 0 is drawn as a barred circle, o as a circle.
+# Also used for the chord symbols Claude writes
+chords:
+  half_diminished: "07"         # Cm7(b5), C-7b5 -> C07
+  diminished: o                 # Cdim7 -> Co7
+  major: "^"                    # Cmaj7 -> C^, Cmaj9 -> C^9: ^ is drawn as a triangle
+  highest_alteration_first: true   # MuseScore stacks the first one on top: 7(b9,b13) -> 7(b13b9)
+  parenthesize_alterations: true   # b9, #9, #11, b13 always in parentheses: G7b9sus4 -> G7sus4(b9)
+  minor: "-"                    # Am7, Amin7 -> A-7; null: as they are
+
+bars_per_line_multiple: 4
+max_bars_per_line: 5          # written bars; a multi-measure rest takes one place
+max_light_bars_per_line: 9    # when at least 3 bars in 4 are light (slashes, repeats, rests, long notes):
+                              # 8 to a line; the line is locked when MuseScore would wrap it
+light_bar_max_attacks: 2      # a bar with at most this many notes is light
+sparse_line_places: 2         # a line with this many places or fewer is sparse
+min_lines_per_page: 5         # a page (not the last) with fewer lines is nearly empty: only a chorus justifies it
+
+# Used only to propose page breaks, when the part has too few pages to tell
+systems_first_page: 9
+systems_per_page: 10
+
+# apply_part_layout "auto": layouts tried in MuseScore before keeping the best,
+# and lines tried per page beyond the estimate above
+auto_max_trials: 15
+auto_extra_systems: 2
+
+# Instruments on two staves whose part shows the bass staff only on the lines where
+# something is written in it (piano_staves; MuseScore instrument ids, regular expression)
+one_staff_piano: 'piano|keyboard|organ|synth'
+
+# Players of one section read alike: match_section_pages gives their parts the same
+# pages and lines where it can (MuseScore instrument ids, regular expressions)
+sections_alike:
+  saxes: 'sax'
+  trumpets: 'trumpet|cornet|flugelhorn'
+  trombones: 'trombone'
+# Small layout faults (odd number of bars on a line, sparse line...) a part may gain by it
+alike_tolerance: 2
+
+# A text that starts a chorus (case-insensitive regular expression), on slashes
+chorus_text: '\b(chorus|solo)\b'
+# In a wind part, this many slash bars in a row are a chorus even without text
+chorus_min_slash_bars: 8
+
+# MuseScore instrument ids (regular expressions). Winds are tested first, so
+# "bass-trombone" is a wind. Anything else is "other": its chord symbols over
+# rests are left alone.
+winds: 'trumpet|cornet|flugelhorn|trombone|tuba|horn|sax|clarinet|flute|piccolo|oboe|bassoon|brass|woodwind'
+rhythm: 'guitar|bass|piano|keyboard|organ|synth|drum|percussion|vibraphone|conga|bongo'
+
+# The conductor's score (prepare_conductor): landscape, two-sided, the title on page 1, so
+# that pages 2-3 are the first opening and pages turn after 3, 5, 7...
+conductor:
+  paper: A3                   # unless another is asked for
+  papers:                     # mm, width then height (landscape)
+    A3: [420, 297]
+    A4: [297, 210]
+  margin: 10                  # mm
+  staff_space: [0.7, 1.75]    # mm between two staff lines, smallest and largest: the largest that fits is used
+  number_size: 6              # points, bar numbers (MuseScore's own default: 8)
+  chord_distance: 0.5         # staff spaces under the chord symbols, at least: more when a bar number needs the room
+  bars_per_page: 8            # one system per page
+  max_bars_per_page: 12       # only to keep a longer section on one opening
+  chords_on: ['piano|keyboard|organ', 'sax']   # chord symbols on the first staff of each (the piano, the lead sax) and no other
+  numbers_also_on: 'piano|keyboard|organ'   # every bar is numbered above the top staff, and above the first of these

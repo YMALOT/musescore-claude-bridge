@@ -1,0 +1,50 @@
+# proofread_score (M30, DECISIONS.md D39): what counts as a likely mistake.
+# Yours to correct. STATUS: verify (Claude's values, 2026-12-10), tuned on three charts.
+# Lengths are fractions of a whole note ("1/8" = an eighth); times in seconds at the tempo in effect.
+
+# Severity per check: warning, info, or off
+severity:
+  range_extreme: warning      # outside the extreme range (config/ranges.yaml)
+  range_practical: info       # outside the practical range
+  unison_break: warning       # a section in unison or octaves, one player on another note
+  doubling_break: warning     # two players in unison or octaves, a semitone apart on one note
+  suspect_note: warning       # a note foreign to the chord symbol, the band's others fit
+  band_vs_chord: info         # many winds don't fit the chord symbol: symbol or passage to check
+  articulation: warning       # same rhythm, different articulations in a section
+  dynamic: warning            # same entrance, another dynamic in effect
+  hairpin: warning
+  slur: info
+  mute_not_opened: warning
+  change_time: warning        # too little rest to put a mute in, take it out or change instrument
+  breath: info
+
+# Suspect notes
+step_semitones: 2             # a note is explained when the line leaves or reaches it by this step or less...
+passing_max: "1/4"            # ...and it lasts no longer than this
+anticipation: "1/8"           # a note this early may belong to the next chord
+min_length: "1/8"             # shorter notes are never suspect
+
+also_fits:                    # semitones above the root accepted although the symbol doesn't say so
+  minor: [10, 11]             # C-6, C-7: both sevenths
+  sus: [4]                    # the third above the fourth
+off_symbol_share: 0.3         # this share of the winds attacking together (and min_players) off the symbol: band_vs_chord
+
+doubling_notes: 2             # doubling_break: notes in common needed before and after
+
+# Players compared together: trumpets, saxes, trombones. At least this many on the same rhythm
+min_players: 3
+
+# Seconds of rest needed. First match wins (regular expressions, any case)
+change_seconds:
+  - {match: 'hat|plunger', seconds: 1.0}
+  - {match: 'mute|cup|harmon|straight|bucket|pixie|solotone|open|sord', seconds: 2.5}
+  - {match: '.', seconds: 5.0}        # another instrument
+# Texts that mean another instrument ("To Flgn.", "Clarinet"); "to" in front = get ready
+doubles: '(flgn?|flugel(horn)?|bugle|tpt|trumpet|trompette|fl(ute)?|picc(olo)?|cl(ar(inet(te)?)?)?|b\. ?cl|sop(rano)?( sax)?|alto( sax)?|ten(or)?( sax)?|bari(tone)?( sax)?)\.?'
+
+# Longest phrase without a rest, in seconds, per section
+breath_seconds: {trumpets: 10, trombones: 9, saxes: 13}
+breath_rest: 0.15             # a rest at least this long is a breath
+
+# Red comments in the score: the same remark on more notes than this is written once, "(and N more)"
+comment_places: 4
